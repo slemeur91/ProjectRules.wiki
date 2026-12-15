@@ -70,7 +70,9 @@ message: "{message}"
 
 - **Règle** (section « Notifications » de l'éditeur) : envoi quand la règle commence à agir (elle l'emporte sur au
   moins une de ses entités, ou, sans entité, quand ses conditions sont remplies) et/ou quand elle s'arrête. Textes
-  possibles : `{project}`, `{scenario}`, `{rule}`, `{targets}`.
+  possibles : `{project}`, `{scenario}`, `{rule}`, `{targets}` et `{minutes}` (le délai au début, le temps pendant
+  lequel la règle a agi à la fin). Si ce temps est inconnu (règle qui agissait déjà lors d'un import), un message de
+  fin qui contient `{minutes}` est remplacé par le texte par défaut.
 - **Projet** (carte « Choix du scénario ») : envoi à chaque changement de scénario, automatique ou à la main. Textes
   possibles : `{project}`, `{scenario}`, `{previous}`.
 
@@ -78,13 +80,29 @@ Un texte vide est remplacé par un texte par défaut dans la langue de Home Assi
 
 ### Plusieurs notifications par règle
 
-![Notifications d'une règle, chacune avec ses destinations et ses textes](images/regle-notifications.png)
+![Notifications d'une règle : la seconde est envoyée si la règle agit toujours après 30 minutes](images/regle-notifications.png)
 
 Une règle peut avoir jusqu'à 20 notifications. Chacune a :
 
 - une ou plusieurs **destinations** (canaux), qui reçoivent toutes les mêmes textes ;
 - ses moments : **Au début**, **À la fin**, ou les deux. Dans ce dernier cas, un message de fin différent est possible ;
+- un **délai au début**, facultatif : « si la règle agit toujours après … min » ;
 - son titre et son message.
+
+### Délai au début
+
+La notification de début part à la fin du délai (de 1 à 1440 minutes), seulement si la règle agit toujours, sans
+interruption. Exemple : annoncer sur une enceinte qu'une règle « Ne rien faire » bloque les automatisations depuis
+15 minutes.
+
+- Si la règle s'arrête avant la fin du délai, rien n'est envoyé. Si elle reprend, le délai repart de zéro.
+- **À la fin** n'a pas de délai : elle part tout de suite quand la règle s'arrête, que la notification de début soit
+  partie ou non. Décochez-la si vous ne voulez pas d'annonce de fin après une courte interruption.
+- Le délai ne retarde pas les actions de la règle. Pour retarder toute la règle, utilisez une durée de stabilité dans
+  ses conditions.
+- Le délai compte aussi pendant un arrêt de Home Assistant : s'il s'est terminé pendant l'arrêt et que la règle agit
+  toujours, la notification part après le démarrage. Une règle coupée pendant le délai n'envoie rien, même une fois
+  rallumée.
 
 Pour envoyer un texte différent à une autre destination, ajoutez une notification, ou dupliquez-en une avec le bouton
 de copie. Un canal choisi dans deux notifications reçoit les deux messages. Une notification sans destination ou sans
