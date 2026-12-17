@@ -1,9 +1,9 @@
 # Journal
 
 L'onglet **Journal** garde 3 jours d'événements : règles qui l'emportent, commandes envoyées, attentes, échecs et
-nouveaux essais, vérifications, pauses et reprises, changements de scénario, notifications.
+nouveaux essais, vérifications, modifications hors de la règle et reprises, changements de scénario, notifications.
 
-![Onglet Journal : commandes, règles, pauses et changements de scénario](images/journal.png)
+![Onglet Journal : commandes, règles, modifications hors de la règle et changements de scénario](images/journal.png)
 
 - Il se filtre par projet et par type d'événement (dont « Notification »).
 - Avec un projet, les événements communs à tous les projets restent affichés.

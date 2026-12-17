@@ -80,7 +80,7 @@ Les commandes sont envoyées **une fois** à une entité, quand la règle commen
 | Situation | Résultat |
 | --- | --- |
 | Une autre règle l'emporte | Ses commandes sont envoyées, même si elles sont identiques |
-| La même règle continue de l'emporter | Rien, sauf si la vérification trouve la commande perdue ; un changement manuel met la cible en pause |
+| La même règle continue de l'emporter | Rien, sauf si la vérification trouve la commande perdue ; une modification hors de la règle laisse la cible hors de la règle |
 | Plus aucune règle ne s'applique | Rien : la cible reste dans son état |
 | La règle s'applique de nouveau | Ses commandes sont renvoyées |
 | Le service ou les données d'une action changent | Rien ; « Exécuter maintenant » envoie la version enregistrée. Une action avec modèle est renvoyée si sa valeur calculée change |
@@ -103,5 +103,5 @@ Les commandes sont envoyées **une fois** à une entité, quand la règle commen
 - **Commandes modifiées pendant l'attente ou un nouvel essai** : c'est la nouvelle version qui est envoyée, depuis le
   début.
 - Pour les services connus, l'état est vérifié après l'envoi et une commande perdue est renvoyée : voir
-  [Vérification et changements manuels](Verification-et-changements-manuels). Pour les autres, si Home Assistant ne
+  [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle). Pour les autres, si Home Assistant ne
   signale pas d'erreur, Project Rules ne peut pas savoir que l'appareil n'a pas réagi.

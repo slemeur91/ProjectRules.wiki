@@ -14,7 +14,7 @@ glisser-déposer ou avec les flèches.
   Elle ne s'applique pas quand le projet est coupé.
 
 Dans la liste, chaque règle est encadrée : en vert quand elle l'emporte, en couleur principale quand son éditeur est
-ouvert. Ses entités sont affichées en vert là où elle l'emporte, avec les attentes, les échecs, les pauses et le
+ouvert. Ses entités sont affichées en vert là où elle l'emporte, avec les attentes, les échecs, les cibles hors de la règle et le
 bouton « Réarmer ». La liste se filtre par scénario et par cible.
 
 ## Conditions
@@ -26,11 +26,34 @@ n'importe quelle entité :
 
 - soleil (élévation), température extérieure, météo ;
 - heures (« Heure comprise entre »), aube, lever, coucher, crépuscule, avec un décalage en minutes ;
+  une heure de début laissée vide vaut 00:00, une heure de fin vide 23:59 ; une heure illisible (par exemple
+  « 25:00 » dans un fichier importé) rend la condition inconnue, ni remplie ni remplie avec NON ;
 - état ou valeur d'une entité (sous le champ s'affichent son nom et son état actuel, ou « Entité introuvable ») ;
 - jour de la semaine, jour ouvré ;
 - toute **condition native de Home Assistant** (YAML).
 
 Les capteurs utilisés (température extérieure, météo, jour ouvré) se choisissent dans **Paramètres › Capteurs**.
+
+### Frise des plages horaires
+
+![Frise d'une règle : deux conditions NON qui se chevauchent et le résultat de la règle](images/frise-regle.png)
+
+Quand une règle a une condition « Heure comprise entre », une frise de 0 h à 24 h s'affiche au-dessus de ses
+conditions et suit chaque modification :
+
+- une ligne par condition horaire, avec sa plage telle qu'elle est saisie. Hachurée, c'est une condition avec NON :
+  elle est remplie **en dehors** de sa plage ;
+- une ligne **Règle** avec le résultat, opérateurs ET / OU, groupes et NON compris. Plus pâle, la règle dépend aussi
+  d'autres conditions (une entité, le soleil…). Le trait rouge marque l'heure actuelle ;
+- le résumé en heures. Exemple : « NON 18:00–23:00 OU NON 08:00–23:00 » donne « Active : 00:00–17:59, 23:01–23:59 »,
+  c'est-à-dire tout sauf 18:00–23:00 (la minute de fin d'une plage en fait partie) ;
+- les **chevauchements** : la partie commune de deux plages est en orange sur la frise, les conditions concernées
+  sont encadrées en orange avec la mention « chevauche … », et une phrase les cite. C'est une simple indication : un
+  chevauchement peut être voulu (ET entre deux plages), la règle s'enregistre quand même.
+
+La frise ne lit que les conditions « Heure comprise entre » ; les heures de soleil (aube, coucher…) varient chaque jour
+et n'y figurent pas. Le planning de l'onglet Projets montre le résultat de chaque règle pour comparer les règles entre
+elles (voir [Projets et scénarios](Projets-et-scenarios#planning-des-scénarios)).
 
 ### Durée de stabilité et hystérésis
 
@@ -73,7 +96,7 @@ propre interrupteur la désactive.
   remplies (détecteur de fumée revenu à « off »). Il faut les **réarmer** (panneau, service `project_rules.rearm`, bouton
   « Réarmer tout ») pour les rendre aux autres règles. C'est refusé tant que ses conditions sont encore remplies. Les
   cibles maintenues survivent à un redémarrage.
-- Un changement manuel contre une règle de sécurité est seulement respecté : la cible n'est pas mise en pause (voir
-  [Vérification et changements manuels](Verification-et-changements-manuels)).
-- Même maintenue par un réarmement manuel, une règle de sécurité ne renvoie pas ses commandes après un changement
-  manuel.
+- Une modification contre une règle de sécurité est seulement respectée, jusqu'au changement de règle (voir
+  [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle)).
+- Même maintenue par un réarmement manuel, une règle de sécurité ne renvoie pas ses commandes après une modification
+  hors de la règle.

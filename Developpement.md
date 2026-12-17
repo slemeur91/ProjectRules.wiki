@@ -9,15 +9,16 @@
 | `sun.py` | Position et horaires du soleil |
 | `models.py` | Projets, scénarios, règles, conditions |
 | `commands.py` | Validation des actions et services autorisés |
-| `executor.py` | Envoi des commandes, attentes et nouveaux essais, vérification et pauses |
+| `executor.py` | Envoi des commandes, attentes et nouveaux essais, vérification et cibles hors de la règle |
 | `verify.py` | État attendu après chaque service |
 | `notify.py` | Canaux et envoi des notifications |
+| `target_notify.py` | Notifications des cibles modifiées hors de la règle et reprises |
 | `coordinator.py` | Cycle d'évaluation, suivi des entités, journal |
 | `latch.py` | Règles de sécurité à réarmement manuel |
 | `storage.py` | Stockage, import et export |
 | `entities.py` | Appareils et entités des projets |
 | `select.py`, `switch.py` | Liste du scénario et interrupteur de chaque projet |
-| `sensor.py`, `button.py`, `binary_sensor.py` | Capteur « Cibles en pause », boutons « Reprendre » et « Réarmer tout », capteur « Sécurité à réarmer » |
+| `sensor.py`, `button.py`, `binary_sensor.py` | Capteur « Cibles hors de la règle », boutons « Reprendre » et « Réarmer tout », capteur « Sécurité à réarmer » |
 | `api.py`, `services.py` | API WebSocket et services |
 | `panel/` | Panneau : règles, projets et scénarios, paramètres, journal |
 | `i18n.py`, `strings.json`, `translations/` | Textes envoyés par Home Assistant (journal, notifications, erreurs) |

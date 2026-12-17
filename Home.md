@@ -18,7 +18,7 @@ commandes de cette règle.
 | [Projets et scénarios](Projets-et-scenarios) | Organiser ses règles par projet, scénarios, planning, choix automatique du scénario |
 | [Règles et conditions](Regles-et-conditions) | Priorité des règles, conditions, recalcul, durées de stabilité, règles de sécurité |
 | [Actions](Actions) | Entités, service et données d'une action, valeurs lues dans une entité, quand elles sont envoyées, échecs |
-| [Vérification et changements manuels](Verification-et-changements-manuels) | Commande perdue renvoyée, pause après un changement à la main |
+| [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle) | Commande perdue renvoyée, cible laissée hors de la règle après une modification faite ailleurs |
 | [Notifications](Notifications) | Canaux, notifications des règles et des changements de scénario |
 | [Entités et services](Entites-et-services) | Ce que Project Rules crée dans Home Assistant, services disponibles |
 | [Journal](Journal) | Savoir pourquoi une entité a reçu une commande, ou pas |
@@ -49,6 +49,6 @@ Le panneau Project Rules a quatre onglets : **Règles**, **Projets**, **Paramèt
 2. **Règles** – ajoutez vos règles, de la plus prioritaire (en haut) à la moins prioritaire. Terminez par une règle
    **sans condition**, tout en bas, pour l'état par défaut. → [Règles et conditions](Regles-et-conditions)
 3. **Actions** – dans chaque règle, choisissez les entités, le service et ses données. → [Actions](Actions)
-4. **Paramètres › Automatisation** – réglez la vérification après l'envoi et la pause après un changement manuel.
-   → [Vérification et changements manuels](Verification-et-changements-manuels)
+4. **Paramètres › Automatisation** – réglez la vérification après l'envoi et ce que fait une modification hors de la règle.
+   → [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle)
 5. Regardez le **Journal** pendant une journée, puis affinez. → [Journal](Journal)

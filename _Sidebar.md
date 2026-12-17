@@ -7,7 +7,7 @@
 - [Notifications](Notifications)
 
 **Fonctionnement**
-- [Vérification et changements manuels](Verification-et-changements-manuels)
+- [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle)
 - [Entités et services](Entites-et-services)
 
 **Suivre**

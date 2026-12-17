@@ -72,7 +72,8 @@ message: "{message}"
   moins une de ses entités, ou, sans entité, quand ses conditions sont remplies) et/ou quand elle s'arrête. Textes
   possibles : `{project}`, `{scenario}`, `{rule}`, `{targets}` et `{minutes}` (le délai au début, le temps pendant
   lequel la règle a agi à la fin). Si ce temps est inconnu (règle qui agissait déjà lors d'un import), un message de
-  fin qui contient `{minutes}` est remplacé par le texte par défaut.
+  fin qui contient `{minutes}` est remplacé par le texte par défaut. Elle peut aussi prévenir quand une de ses cibles
+  est modifiée hors de la règle, puis reprise (voir plus bas).
 - **Projet** (carte « Choix du scénario ») : envoi à chaque changement de scénario, automatique ou à la main. Textes
   possibles : `{project}`, `{scenario}`, `{previous}`.
 
@@ -80,12 +81,13 @@ Un texte vide est remplacé par un texte par défaut dans la langue de Home Assi
 
 ### Plusieurs notifications par règle
 
-![Notifications d'une règle : la seconde est envoyée si la règle agit toujours après 30 minutes](images/regle-notifications.png)
+![Notifications d'une règle : la deuxième est envoyée si la règle agit toujours après 30 minutes, la troisième quand une cible est modifiée hors de la règle puis reprise](images/regle-notifications.png)
 
 Une règle peut avoir jusqu'à 20 notifications. Chacune a :
 
 - une ou plusieurs **destinations** (canaux), qui reçoivent toutes les mêmes textes ;
-- ses moments : **Au début**, **À la fin**, ou les deux. Dans ce dernier cas, un message de fin différent est possible ;
+- ses moments : **Au début**, **À la fin**, **Modifié hors de la règle**, **Reprise par la règle**, un ou plusieurs.
+  Au début et à la fin, un message de fin différent est possible ; les deux autres moments ont chacun leur message ;
 - un **délai au début**, facultatif : « si la règle agit toujours après … min » ;
 - son titre et son message.
 
@@ -104,6 +106,35 @@ interruption. Exemple : annoncer sur une enceinte qu'une règle « Ne rien faire
   toujours, la notification part après le démarrage. Une règle coupée pendant le délai n'envoie rien, même une fois
   rallumée.
 
+### Cibles modifiées hors de la règle
+
+Une cible est modifiée hors de la règle quand elle n'a plus l'état demandé par la règle, à la main ou par une autre
+automatisation (voir [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle)).
+
+- **Modifié hors de la règle** part quand une cible est laissée hors de la règle, ou quand une modification contre une
+  règle de sécurité est respectée. Les cibles de la règle modifiées en même temps sont réunies dans une seule
+  notification : elle part 10 secondes après la dernière, 1 minute au plus après la première.
+- **Reprise par la règle** part quand la règle reprend la cible : fin du délai, retour à l'état attendu, bouton
+  Reprendre. Rien n'est envoyé quand c'est une autre règle qui prend la cible : sa propre notification de début s'en
+  charge.
+
+Textes possibles, en plus de `{project}`, `{scenario}`, `{rule}` et `{targets}` :
+
+| Texte | Contenu | Exemple |
+| --- | --- | --- |
+| `{changes}` | Pour chaque cible, l'état constaté et l'état demandé | `Volet salon : position 40 % (attendu : position 100 %)` |
+| `{state}` | État constaté (précédé du nom de chaque cible s'il y en a plusieurs) | `position 40 %` |
+| `{expected}` | État demandé par la règle | `position 100 %` |
+| `{until}` | Quand la règle reprend la cible | `Reprise à 11:10 au plus tard` |
+| `{reason}` | Pourquoi la règle reprend la cible (reprise) | `retour à l'état attendu` |
+
+Les états sont traduits par Home Assistant (« Allumé », « Ouvert »…), la luminosité et les positions sont en %, les
+consignes dans l'unité de Home Assistant. Textes par défaut, par exemple :
+
+- « Confort : modification hors de la règle – Volet salon : position 40 % (attendu : position 100 %). Reprise à 11:10
+  au plus tard. »
+- « Confort : reprise de Volet salon (retour à l'état attendu) »
+
 Pour envoyer un texte différent à une autre destination, ajoutez une notification, ou dupliquez-en une avec le bouton
 de copie. Un canal choisi dans deux notifications reçoit les deux messages. Une notification sans destination ou sans
 moment empêche l'enregistrement de la règle. Une notification repliée affiche un résumé.
@@ -115,8 +146,8 @@ Un export d'une version où une règle n'avait qu'une notification reste importa
 - Rien n'est envoyé au point de départ qui suit un import, pendant les 2 minutes qui suivent le démarrage, ni quand
   une règle ou un projet est coupé.
 - L'état est conservé : un redémarrage ne renvoie pas les mêmes notifications.
-- Les notifications suivent la règle qui l'emporte, pas l'envoi des commandes : une cible en pause n'empêche pas la
-  notification de sa règle.
+- Les notifications de début et de fin suivent la règle qui l'emporte, pas l'envoi des commandes : une cible hors de
+  la règle n'empêche pas la notification de sa règle.
 
 ## Suivi
 

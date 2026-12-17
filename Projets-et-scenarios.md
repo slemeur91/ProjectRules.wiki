@@ -25,7 +25,7 @@ premier à l'ouverture).
 - **Supprimer** un projet supprime ses règles, ses scénarios et ses entités Home Assistant, et libère ses cibles.
   C'est refusé tant qu'une règle de sécurité maintient une de ses cibles.
 
-Chaque projet est un appareil dans Home Assistant (choix du scénario, interrupteur, capteur « Cibles en pause »,
+Chaque projet est un appareil dans Home Assistant (choix du scénario, interrupteur, capteur « Cibles hors de la règle »,
 bouton « Reprendre ») : voir [Entités et services](Entites-et-services).
 
 > **Limite** : si un groupe de lumières est une cible d'un projet et qu'une de ses lampes est une cible d'un autre,
