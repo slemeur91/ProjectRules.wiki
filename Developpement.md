@@ -20,7 +20,7 @@
 | `select.py`, `switch.py` | Liste du scénario et interrupteur de chaque projet |
 | `sensor.py`, `button.py`, `binary_sensor.py` | Capteur « Cibles hors de la règle », boutons « Reprendre » et « Réarmer tout », capteur « Sécurité à réarmer » |
 | `api.py`, `services.py` | API WebSocket et services |
-| `panel/` | Panneau : règles, projets et scénarios, paramètres, journal |
+| `panel/` | Panneau : état, règles, projets et scénarios, paramètres, journal |
 | `i18n.py`, `strings.json`, `translations/` | Textes envoyés par Home Assistant (journal, notifications, erreurs) |
 | `brand/` | Icône et logo de l'intégration (`icon.png`, `logo.png` et leurs versions `@2x`), demandés par HACS |
 

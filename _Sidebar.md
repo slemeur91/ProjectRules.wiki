@@ -11,6 +11,7 @@
 - [Entités et services](Entites-et-services)
 
 **Suivre**
+- [État](Etat)
 - [Journal](Journal)
 - [Sauvegarde](Sauvegarde)
 - [Développement](Developpement)

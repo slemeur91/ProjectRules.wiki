@@ -21,6 +21,7 @@ commandes de cette règle.
 | [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle) | Commande perdue renvoyée, cible laissée hors de la règle après une modification faite ailleurs |
 | [Notifications](Notifications) | Canaux, notifications des règles et des changements de scénario |
 | [Entités et services](Entites-et-services) | Ce que Project Rules crée dans Home Assistant, services disponibles |
+| [État](Etat) | Voir d'un coup d'œil la règle et le statut de chaque cible, reprendre, renvoyer, réarmer |
 | [Journal](Journal) | Savoir pourquoi une entité a reçu une commande, ou pas |
 | [Sauvegarde](Sauvegarde) | Exporter et importer toute la configuration |
 | [Développement](Developpement) | Organisation du code, tests, renommer l'intégration |
@@ -35,9 +36,10 @@ Projet
     └── Actions  (entités, service, données)
 ```
 
-Le panneau Project Rules a quatre onglets : **Règles**, **Projets**, **Paramètres** et **Journal**.
+Le panneau Project Rules a cinq onglets : **État** (ouvert en premier), **Règles**, **Projets**, **Paramètres** et
+**Journal**.
 
-![En-tête du panneau Project Rules avec ses quatre onglets](images/entete.png)
+![En-tête du panneau Project Rules](images/entete.png)
 
 > Les captures de ce wiki montrent deux projets de chauffage (RDC et étage) dans un panneau de test, avec des
 > états d'entités simulés.
@@ -51,4 +53,5 @@ Le panneau Project Rules a quatre onglets : **Règles**, **Projets**, **Paramèt
 3. **Actions** – dans chaque règle, choisissez les entités, le service et ses données. → [Actions](Actions)
 4. **Paramètres › Automatisation** – réglez la vérification après l'envoi et ce que fait une modification hors de la règle.
    → [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle)
-5. Regardez le **Journal** pendant une journée, puis affinez. → [Journal](Journal)
+5. Suivez vos cibles dans l'onglet **État**, et regardez le **Journal** pendant une journée, puis affinez.
+   → [État](Etat), [Journal](Journal)
