@@ -5,7 +5,7 @@
 ![Liste des règles d'un projet de chauffage, la règle active encadrée en vert](images/regles.png)
 
 Les règles sont classées par priorité dans chaque projet : la plus haute dans la liste l'emporte. On les réordonne par
-glisser-déposer ou avec les flèches, à l'intérieur de chacune des deux listes :
+glisser-déposer ou avec les flèches, à l'intérieur d'une même liste. Il y a deux parties :
 
 - **Indépendantes du scénario** : elles s'appliquent quel que soit le scénario actif, et passent toujours avant les
   autres. Par exemple le hors-gel ou la commande de la chaudière. Elles n'agissent que si leurs conditions sont
@@ -13,13 +13,24 @@ glisser-déposer ou avec les flèches, à l'intérieur de chacune des deux liste
 - **Selon le scénario** : elles s'appliquent seulement dans les scénarios choisis. Une règle valable dans deux scénarios
   sur trois va ici.
 
-Le choix se fait dans l'éditeur de la règle, ligne « Scénarios », et peut être changé à tout moment dans les deux sens.
-La règle passe alors dans l'autre liste ; ses scénarios sont gardés, et retrouvés si elle redevient « Selon le scénario ».
+La partie « Selon le scénario » a un groupe par scénario, et l'actif est signalé :
+
+- Une règle de plusieurs scénarios apparaît dans chacun d'eux. C'est la même règle : la modifier ou la déplacer dans un
+  groupe vaut pour tous.
+- Le bouton d'ajout d'un groupe crée la règle dans ce scénario. Les autres se cochent ensuite dans l'éditeur.
+- Une règle sans aucun scénario se trouve dans le groupe « Sans scénario ».
+
+Un clic sur un titre plie ou déplie une partie ou un scénario. À l'ouverture, seul le scénario actif est déplié. Avec un
+filtre, tout ce qui est trouvé est déplié. Ces choix ne sont pas gardés quand la page est rechargée.
+
+Le choix entre les deux parties se fait dans l'éditeur de la règle, ligne « Scénarios », et peut être changé à tout
+moment dans les deux sens. La règle passe alors dans l'autre partie ; ses scénarios sont gardés, et retrouvés si elle
+redevient « Selon le scénario ».
 
 - Pour chaque cible, la **règle remplie la plus prioritaire** l'emporte. Elle peut l'emporter pour certaines de ses
   entités seulement.
 - Une règle sans action ne s'applique à rien.
-- Pour revenir à un état précis, ajoutez en bas de la liste « Selon le scénario » une règle **sans condition, avec les
+- Pour revenir à un état précis, ajoutez en bas de la partie « Selon le scénario » une règle **sans condition, avec les
   actions voulues**, dans tous les scénarios.
   Elle ne s'applique pas quand le projet est coupé.
 
