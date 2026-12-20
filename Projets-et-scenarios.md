@@ -52,11 +52,12 @@ indique alors ceux où elle s'applique (voir [Règles et conditions](Regles-et-c
 Chaque carte de l'onglet Projets affiche, au-dessus de ses règles, une ligne de 0 h à 24 h pour chaque règle qui a
 une condition « Heure comprise entre », dans l'ordre des priorités.
 
-- Les règles indépendantes du scénario n'y sont pas répétées : leur nombre est indiqué au-dessus des cartes.
-- Les numéros sont propres à chaque carte : dans les onglets Règles et État, ils comptent toutes les règles du projet.
+- Les règles indépendantes du scénario ont leur propre carte, au-dessus des scénarios. Leur interrupteur est le même que
+  dans l'onglet Règles ; celui d'une règle dans un scénario ne la coupe que dans ce scénario.
+- Les numéros sont les mêmes que dans les onglets Règles et État.
 - Une plage plus pâle dépend aussi d'autres conditions.
-- Une plage hachurée est celle d'une règle désactivée dans ce scénario.
-- Le trait rouge marque l'heure actuelle sur le scénario actif.
+- Une plage hachurée est celle d'une règle désactivée, ou désactivée dans ce scénario.
+- Le trait rouge marque l'heure actuelle, sur le scénario actif et sur les règles indépendantes.
 
 ## Choix automatique du scénario
 

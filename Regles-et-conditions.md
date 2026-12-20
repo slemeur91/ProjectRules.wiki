@@ -20,8 +20,8 @@ La partie « Selon le scénario » a un groupe par scénario, et l'actif est sig
 - Le bouton d'ajout d'un groupe crée la règle dans ce scénario. Les autres se cochent ensuite dans l'éditeur.
 - Une règle sans aucun scénario se trouve dans le groupe « Sans scénario ».
 
-Un clic sur un titre plie ou déplie une partie ou un scénario. À l'ouverture, seul le scénario actif est déplié. Avec un
-filtre, tout ce qui est trouvé est déplié. Ces choix ne sont pas gardés quand la page est rechargée.
+Un seul bloc est déplié à la fois, les règles indépendantes ou celles d'un scénario : un clic sur un titre le déplie et
+replie le précédent. À l'ouverture, c'est le scénario actif. Avec un filtre, tout ce qui est trouvé est déplié.
 
 Le choix entre les deux parties se fait dans l'éditeur de la règle, ligne « Scénarios », et peut être changé à tout
 moment dans les deux sens. La règle passe alors dans l'autre partie ; ses scénarios sont gardés, et retrouvés si elle

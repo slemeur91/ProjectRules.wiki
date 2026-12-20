@@ -30,7 +30,8 @@ désactivé » : seules ses règles de sécurité s'appliquent.
 | **Règle** | Numéro et nom de la règle qui pilote la cible, avec un bouclier pour une règle de sécurité. Un clic ouvre l'onglet Règles du projet sur cette règle, mise en évidence (son groupe se déplie s'il était replié). « Aucune règle » quand aucune ne l'emporte |
 | **Statut** | Voir ci-dessous |
 
-Les cibles sont triées par nom.
+Les cibles sont regroupées selon la règle qui les pilote : **indépendantes du scénario**, **selon le scénario** actif, puis
+**aucune règle**. Dans un groupe, elles suivent l'ordre des règles, puis leur nom.
 
 ## Statuts
 
