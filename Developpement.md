@@ -18,6 +18,7 @@
 | `storage.py` | Stockage, import et export |
 | `transfer.py` | Canaux d'un export ou import partiel |
 | `ids.py` | Identifiants des règles et scénarios, conversion des anciens |
+| `independent.py` | Règles indépendantes du scénario des anciennes configurations |
 | `entities.py` | Appareils et entités des projets |
 | `select.py`, `switch.py` | Liste du scénario et interrupteur de chaque projet |
 | `sensor.py`, `button.py`, `binary_sensor.py` | Capteur « Cibles hors de la règle », boutons « Reprendre » et « Réarmer tout », capteur « Sécurité à réarmer » |

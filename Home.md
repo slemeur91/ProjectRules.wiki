@@ -16,7 +16,7 @@ commandes de cette règle.
 | Page | Ce que vous y trouvez |
 |------|-----------------------|
 | [Projets et scénarios](Projets-et-scenarios) | Organiser ses règles par projet, scénarios, planning, choix automatique du scénario |
-| [Règles et conditions](Regles-et-conditions) | Priorité des règles, conditions, recalcul, durées de stabilité, règles de sécurité |
+| [Règles et conditions](Regles-et-conditions) | Priorité des règles, règles indépendantes du scénario, conditions, recalcul, durées de stabilité, règles de sécurité |
 | [Actions](Actions) | Entités, service et données d'une action, valeurs lues dans une entité, quand elles sont envoyées, échecs |
 | [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle) | Commande perdue renvoyée, cible laissée hors de la règle après une modification faite ailleurs |
 | [Notifications](Notifications) | Canaux, notifications des règles et des changements de scénario |
@@ -31,7 +31,7 @@ commandes de cette règle.
 ```text
 Projet
 ├── Scénarios  (un seul actif, toujours)
-└── Règles
+└── Règles     (indépendantes du scénario, ou selon le scénario)
     ├── Conditions
     └── Actions  (entités, service, données)
 ```
@@ -48,8 +48,9 @@ Le panneau Project Rules a cinq onglets : **État** (ouvert en premier), **Règl
 
 1. **Projets** – créez un projet (par exemple « Chauffage ») : il a déjà son premier scénario.
    → [Projets et scénarios](Projets-et-scenarios)
-2. **Règles** – ajoutez vos règles, de la plus prioritaire (en haut) à la moins prioritaire. Terminez par une règle
-   **sans condition**, tout en bas, pour l'état par défaut. → [Règles et conditions](Regles-et-conditions)
+2. **Règles** – ajoutez vos règles, de la plus prioritaire (en haut) à la moins prioritaire. Celles qui ne dépendent pas
+   du scénario (hors-gel…) vont dans « Indépendantes du scénario ». Terminez par une règle **sans condition**, tout en
+   bas de « Selon le scénario », pour l'état par défaut. → [Règles et conditions](Regles-et-conditions)
 3. **Actions** – dans chaque règle, choisissez les entités, le service et ses données. → [Actions](Actions)
 4. **Paramètres › Automatisation** – réglez la vérification après l'envoi et ce que fait une modification hors de la règle.
    → [Vérification et modifications hors de la règle](Verification-et-modifications-hors-de-la-regle)

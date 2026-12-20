@@ -5,12 +5,22 @@
 ![Liste des règles d'un projet de chauffage, la règle active encadrée en vert](images/regles.png)
 
 Les règles sont classées par priorité dans chaque projet : la plus haute dans la liste l'emporte. On les réordonne par
-glisser-déposer ou avec les flèches.
+glisser-déposer ou avec les flèches, à l'intérieur de chacune des deux listes :
+
+- **Indépendantes du scénario** : elles s'appliquent quel que soit le scénario actif, et passent toujours avant les
+  autres. Par exemple le hors-gel ou la commande de la chaudière. Elles n'agissent que si leurs conditions sont
+  remplies, et pas quand le projet est coupé (sauf les règles de sécurité).
+- **Selon le scénario** : elles s'appliquent seulement dans les scénarios choisis. Une règle valable dans deux scénarios
+  sur trois va ici.
+
+Le choix se fait dans l'éditeur de la règle, ligne « Scénarios », et peut être changé à tout moment dans les deux sens.
+La règle passe alors dans l'autre liste ; ses scénarios sont gardés, et retrouvés si elle redevient « Selon le scénario ».
 
 - Pour chaque cible, la **règle remplie la plus prioritaire** l'emporte. Elle peut l'emporter pour certaines de ses
   entités seulement.
 - Une règle sans action ne s'applique à rien.
-- Pour revenir à un état précis, ajoutez en bas de la liste une règle **sans condition, avec les actions voulues**.
+- Pour revenir à un état précis, ajoutez en bas de la liste « Selon le scénario » une règle **sans condition, avec les
+  actions voulues**, dans tous les scénarios.
   Elle ne s'applique pas quand le projet est coupé.
 
 Dans la liste, chaque règle est encadrée : en vert quand elle l'emporte, en couleur principale quand son éditeur est
@@ -30,7 +40,8 @@ n'importe quelle entité :
   « 25:00 » dans un fichier importé) rend la condition inconnue, ni remplie ni remplie avec NON ;
 - état ou valeur d'une entité (sous le champ s'affichent son nom et son état actuel, ou « Entité introuvable ») ;
 - jour de la semaine, jour ouvré ;
-- toute **condition native de Home Assistant** (YAML).
+- toute **condition native de Home Assistant** (YAML). Ce que le formulaire ne sait pas montrer, par exemple une durée
+  écrite comme un modèle (`for: {minutes: "{{ … }}"}`), se modifie en YAML.
 
 Les capteurs utilisés (température extérieure, météo, jour ouvré) se choisissent dans **Paramètres › Capteurs**.
 

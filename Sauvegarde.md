@@ -57,6 +57,10 @@ configuration enregistrée et les anciens exports sont convertis automatiquement
 Une automatisation qui appelle `project_rules.set_scenario` avec un ancien identifiant de scénario continue de marcher,
 même si un autre projet a depuis un scénario du même nom.
 
+Les versions 0.1.6 et antérieures n'avaient pas de règles [indépendantes du scénario](Regles-et-conditions#priorité).
+Dans un projet qui a plusieurs scénarios, les règles en tête de liste qui s'appliquent dans tous le deviennent. Une règle
+placée sous une règle de certains scénarios seulement reste avec elles, pour que la règle qui l'emporte ne change pas.
+
 Dans les premières versions, chaque projet déclarait ses cibles. La configuration enregistrée et les anciens exports
 sont convertis automatiquement :
 

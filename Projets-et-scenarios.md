@@ -6,7 +6,7 @@ autres.
 ```text
 Projet
 ├── Scénarios  (un seul actif, toujours)
-└── Règles
+└── Règles     (indépendantes du scénario, ou selon le scénario)
     └── Actions  (entités, service, données)
 ```
 
@@ -34,8 +34,9 @@ bouton « Reprendre ») : voir [Entités et services](Entites-et-services).
 
 ## Scénarios
 
-Un scénario est un jeu de règles actives : chaque règle indique les scénarios où elle s'applique. Un seul scénario est
-actif à la fois dans un projet. Les règles de sécurité sont évaluées dans tous les scénarios de leur projet.
+Un scénario est un jeu de règles actives. Un seul scénario est actif à la fois dans un projet. Une règle est soit
+**indépendante du scénario** (elle s'applique quel que soit le scénario actif), soit **selon le scénario** : elle
+indique alors ceux où elle s'applique (voir [Règles et conditions](Regles-et-conditions#priorité)). Les règles de sécurité sont évaluées dans tous les scénarios de leur projet.
 
 - Leur nom est unique dans le projet.
 - Le scénario actif ne peut pas être supprimé : il faut d'abord en activer un autre.
@@ -51,6 +52,8 @@ actif à la fois dans un projet. Les règles de sécurité sont évaluées dans 
 Chaque carte de l'onglet Projets affiche, au-dessus de ses règles, une ligne de 0 h à 24 h pour chaque règle qui a
 une condition « Heure comprise entre », dans l'ordre des priorités.
 
+- Les règles indépendantes du scénario n'y sont pas répétées : leur nombre est indiqué au-dessus des cartes.
+- Les numéros sont propres à chaque carte : dans les onglets Règles et État, ils comptent toutes les règles du projet.
 - Une plage plus pâle dépend aussi d'autres conditions.
 - Une plage hachurée est celle d'une règle désactivée dans ce scénario.
 - Le trait rouge marque l'heure actuelle sur le scénario actif.
