@@ -41,7 +41,8 @@ actif à la fois dans un projet. Les règles de sécurité sont évaluées dans 
 - Le scénario actif ne peut pas être supprimé : il faut d'abord en activer un autre.
 - Les options de la liste de choix du scénario dans Home Assistant sont les noms des scénarios : en renommer un
   oblige à adapter les automatisations qui le choisissent. Le service `project_rules.set_scenario` accepte aussi
-  l'identifiant du scénario, qui ne change pas (attribut `scenario_id` de la liste lorsqu'il est actif).
+  l'identifiant du scénario, qui ne change pas quand on le renomme (attribut `scenario_id` de la liste lorsqu'il est
+  actif). Les identifiants d'avant la version 0.1.6 sont toujours acceptés (voir [Sauvegarde](Sauvegarde)).
 
 ### Planning des scénarios
 

@@ -26,8 +26,8 @@ Les identifiants dépendent du nom du projet à sa création ; renommer un proje
 |---|---|---|
 | `project_rules.set_scenario` | `scenario` (nom ou identifiant), `project` (facultatif) | Activer un scénario |
 | `project_rules.rearm` | `target_id` (facultatif, une ou plusieurs entités) | Réarmer les cibles maintenues par une règle de sécurité (toutes sans `target_id`) |
-| `project_rules.export_config` | `path` (par défaut `/config/project_rules/project_rules_backup.yaml`) | Exporter la configuration dans un fichier |
-| `project_rules.import_config` | `path` (dans `/config` ; un chemin relatif est cherché d'abord dans `/config/project_rules/`) | Importer la configuration depuis un fichier |
+| `project_rules.export_config` | `path` (par défaut `/config/project_rules/project_rules_backup.yaml`) | Exporter toute la configuration dans un fichier |
+| `project_rules.import_config` | `path` (dans `/config` ; un chemin relatif est cherché d'abord dans `/config/project_rules/`) | Remplacer toute la configuration par celle d'un fichier |
 
 Les noms des scénarios sont les options de la liste : en renommer un oblige à adapter les automatisations qui le
 choisissent par son nom. L'identifiant, lui, ne change pas.

@@ -23,7 +23,7 @@ commandes de cette règle.
 | [Entités et services](Entites-et-services) | Ce que Project Rules crée dans Home Assistant, services disponibles |
 | [État](Etat) | Voir d'un coup d'œil la règle et le statut de chaque cible, reprendre, renvoyer, réarmer |
 | [Journal](Journal) | Savoir pourquoi une entité a reçu une commande, ou pas |
-| [Sauvegarde](Sauvegarde) | Exporter et importer toute la configuration |
+| [Sauvegarde](Sauvegarde) | Exporter et importer toute la configuration ou certains projets |
 | [Développement](Developpement) | Organisation du code, tests, renommer l'intégration |
 
 ## Vue d'ensemble

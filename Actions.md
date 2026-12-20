@@ -88,7 +88,7 @@ Les commandes sont envoyées **une fois** à une entité, quand la règle commen
 | Une entité est ajoutée à la règle qui l'emporte | Les actions sont envoyées à cette entité seulement |
 | Une entité est retirée de la règle qui l'emporte | La règle suivante qui l'emporte pour elle envoie ses actions, s'il y en a une |
 | Redémarrage ou rechargement | Attente de 2 minutes, puis envoi seulement si la règle a changé ou si l'envoi n'était pas terminé (il reprend alors du début) |
-| Import | Rien : les règles qui l'emportent au premier calcul qui suit servent de point de départ |
+| Import | Rien pour les projets importés : les règles qui l'emportent au premier calcul qui suit servent de point de départ |
 
 ## Échecs
 

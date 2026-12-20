@@ -20,6 +20,15 @@ Un canal n'appartient à aucun projet : le même script peut servir à tous les 
 Le formulaire **liste les éléments disponibles** dans Home Assistant pour le type choisi. Pour « Autre service », la
 recherche se fait en tapant le nom ou le service. Un canal dont la cible n'existe plus est marqué « indisponible ».
 
+### Activer ou désactiver un canal
+
+L'interrupteur à gauche de chaque canal le désactive : il n'envoie plus rien, sans erreur au journal. Par exemple pour couper
+les annonces vocales un moment, sans modifier les règles. Dans les règles et les projets, il est suivi de « (désactivé) ».
+Le bouton **Tester** marche aussi sur un canal désactivé.
+
+Un canal marqué « À compléter » vient d'un projet importé sans la configuration générale (voir
+[Sauvegarde](Sauvegarde)) : il n'a pas de destinataire et ne peut être activé qu'une fois complété.
+
 ### Tester un canal
 
 Le bouton **Tester** envoie tout de suite un message d'essai (« Essai du canal … »), puis affiche s'il est parti ou
