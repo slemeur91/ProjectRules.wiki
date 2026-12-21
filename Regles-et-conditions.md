@@ -42,6 +42,9 @@ bouton « Réarmer ». La liste se filtre par scénario et par cible.
 
 ![Éditeur d'une règle : nom, scénarios, conditions, actions, notifications et boutons](images/editeur-regle.png)
 
+Dans l'éditeur, une barre bleue sépare les conditions, les actions et les notifications. Chaque condition, action
+ou notification est un bloc sur fond gris.
+
 Les conditions se rangent en groupes reliés par ET / OU, et chacune peut être inversée (NON). Elles peuvent lire
 n'importe quelle entité :
 
