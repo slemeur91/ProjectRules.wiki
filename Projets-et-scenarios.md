@@ -54,7 +54,7 @@ une condition « Heure comprise entre », dans l'ordre des priorités.
 
 - Les règles indépendantes du scénario ont leur propre carte, au-dessus des scénarios. Leur interrupteur est le même que
   dans l'onglet Règles ; celui d'une règle dans un scénario ne la coupe que dans ce scénario.
-- Les numéros sont les mêmes que dans les onglets Règles et État.
+- Les règles sont dans l'ordre de priorité, comme dans l'onglet Règles.
 - Une plage plus pâle dépend aussi d'autres conditions.
 - Une plage hachurée est celle d'une règle désactivée, ou désactivée dans ce scénario.
 - Le trait rouge marque l'heure actuelle, sur le scénario actif et sur les règles indépendantes.

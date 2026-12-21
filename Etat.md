@@ -27,7 +27,7 @@ désactivé » : seules ses règles de sécurité s'appliquent.
 |---------|---------|
 | **Cible** | Nom de l'entité (son identifiant au survol) |
 | **État** | État actuel dans Home Assistant. Thermostat : consigne et mode, avec la température mesurée en dessous. Volet : position. Lumière allumée : luminosité. Quand la cible n'a pas ce que demande sa règle, la valeur **attendue** s'affiche en dessous |
-| **Règle** | Numéro et nom de la règle qui pilote la cible, avec un bouclier pour une règle de sécurité. Un clic ouvre l'onglet Règles du projet sur cette règle, mise en évidence (son groupe se déplie s'il était replié). « Aucune règle » quand aucune ne l'emporte |
+| **Règle** | Nom de la règle qui pilote la cible, avec un bouclier pour une règle de sécurité. Un clic ouvre l'onglet Règles du projet sur cette règle, mise en évidence (son groupe se déplie s'il était replié). « Aucune règle » quand aucune ne l'emporte |
 | **Statut** | Voir ci-dessous |
 
 Les cibles sont regroupées selon la règle qui les pilote : **indépendantes du scénario**, **selon le scénario** actif, puis
