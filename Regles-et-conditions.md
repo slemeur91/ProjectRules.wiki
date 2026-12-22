@@ -83,7 +83,8 @@ elles (voir [Projets et scénarios](Projets-et-scenarios#planning-des-scénarios
 ### Durée de stabilité et hystérésis
 
 - **Durée de stabilité** (« depuis au moins N min ») : la condition ne compte qu'après être restée remplie aussi
-  longtemps, comme le `for:` d'une condition native.
+  longtemps, comme le `for:` d'une condition native. Modifier cette condition la fait repartir ; ajouter une cible ou
+  changer les autres conditions, non.
 - **Hystérésis** : évite qu'une condition sur un seuil (température extérieure au-dessus / en dessous) change à chaque
   mesure quand la valeur reste proche du seuil.
 
@@ -94,7 +95,8 @@ elles (voir [Projets et scénarios](Projets-et-scenarios#planning-des-scénarios
 - à l'instant précis où une condition d'heure, de lever, de coucher, d'aube ou de crépuscule (décalage compris)
   change, à la fin exacte d'une durée de stabilité, ainsi qu'à minuit.
 
-Les conditions natives de Home Assistant sur l'heure restent évaluées au plus tard à la minute suivante.
+Les conditions natives de Home Assistant sur l'heure, et les modèles qui parcourent toutes les entités (`states` sans type),
+restent évalués au plus tard à la minute suivante.
 
 Les changements d'entités sont regroupés : deux calculs sont espacés d'au moins 1 seconde, donc un changement plus
 bref peut passer inaperçu. Les interrupteurs et les changements de scénario sont pris en compte tout de suite.

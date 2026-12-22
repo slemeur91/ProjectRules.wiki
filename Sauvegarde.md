@@ -40,7 +40,7 @@ absent du fichier est supprimé. Pour un fichier de quelques projets, utilisez l
 - Le fichier de `export_config` se trouve toujours dans `/config/project_rules/`. Pour `import_config`, un chemin
   relatif (`project_rules_backup.yaml`) y est cherché d'abord, puis dans `/config`.
 - Si deux projets utilisent la même entité (y compris un projet que vous ne remplacez pas), ou si le fichier est incohérent (projet inconnu, nom en double, projet
-  sans scénario, action invalide), tout l'import est refusé et rien n'est modifié.
+  sans scénario, action invalide, règle ou scénario sans nom), tout l'import est refusé et rien n'est modifié.
 - Un service refusé (fichier introuvable, illisible ou incohérent, emplacement interdit) affiche la raison et s'arrête en
   erreur : une automatisation qui l'appelle s'arrête aussi, sauf avec `continue_on_error: true`.
 - Après un import, rien n'est envoyé pour les projets importés : leurs règles qui l'emportent au premier calcul qui suit servent de point de

@@ -40,6 +40,7 @@ indique alors ceux où elle s'applique (voir [Règles et conditions](Regles-et-c
 
 - Leur nom est unique dans le projet.
 - Le scénario actif ne peut pas être supprimé : il faut d'abord en activer un autre.
+- Supprimer un scénario désactive les règles qui ne servaient que dans celui-ci : le panneau les nomme avant de confirmer.
 - Les options de la liste de choix du scénario dans Home Assistant sont les noms des scénarios : en renommer un
   oblige à adapter les automatisations qui le choisissent. Le service `project_rules.set_scenario` accepte aussi
   l'identifiant du scénario, qui ne change pas quand on le renomme (attribut `scenario_id` de la liste lorsqu'il est
